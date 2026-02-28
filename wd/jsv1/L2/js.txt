@@ -1,0 +1,67 @@
+>> comment in js 
+ > part of the code which is not executed 
+ > // this is a single line  comment.
+ > /*this is the multiline comment which is use the multiple 
+ line using the comment /*
+>> operator in js 
+ >used to perform some operatoron data
+ >> Arthimatic operator
+  +,-,*,/
+  .modulus
+  .exponentiation
+  .increment
+  .decrement
+ // Arithmatic opreators
+   let a=5;
+   let b=2
+   console.log("a=",a,"&","b=",b);
+   console.log("a + b =",a+b);
+   console.log("a - b =",a-b);
+   console.log("a / b =",a/b);
+   console.log("a * b =",a*b);
+   console.log("a % b =",a%b);
+   console.log("a ** b =",a**b);
+  
+>> camparison operator
+ equal to ==
+ not equal !=
+logical opreators
+  logical AND &&
+   cond1  cond2   result
+   true   true    true
+   t      f        f
+   f      t        f
+   f      f        f
+   t      t        t
+
+  logical OR ||
+  cond1  cond2 result
+   t      t     t
+   f      t     t
+   t      f     t 
+   f      f     f
+  logical NOT !
+conditional statement 
+To implement some codition in the code 
+if Statement 
+ let mode = "dark"
+ let color;
+ if (mode === "dark"){
+  color = "black";
+ }
+ if (mode === "light"){
+    color = "white"
+ }
+ console.log(color);
+
+ let age = 15;
+ 
+if (age >18){
+    console.log("you can vote");
+}
+
+if( age < 18){
+    console.log("you cannot vote")
+}
+
+

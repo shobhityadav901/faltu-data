@@ -1,0 +1,36 @@
+let obj={
+    item: "pen",
+    price:10,
+};
+console.log("the cost of ",obj.ptem,"is",obj.price,"rupess");
+// template litrerals
+let specipalString = `thia is atemplate literal`;
+console.log(typeof specipalString);
+a way to have embedded expression instring
+`this is a template literal`
+>> String interpoation
+To create string by doing substittion of placeholder
+`String text ${expression}string text`
+let obj={
+    item: "pen",
+    price:10,
+};
+let output = `the cost of ${obj.item} is ${obj.price} rupees`;
+console.log(output)
+console.log("the cost of ",obj.item,"is",obj.price,"rupess");
+// template litrerals
+let specipalString = `thia is atemplate literal`;
+console.log(typeof specipalString);
+>> escape character
+\n -> next line
+|t -> tab space
+// string methods
+>> these are build -in-fuction to manipulate a string.
+> str.toUpperCasr()
+> str.toLowerCase()
+> str.trim()//removes whitespaces
+> str.scice(start,end?)//return part of the String.
+> str1.concat(str2)// joins str2 with str1
+> str.replace(searchVal,newVal)
+> str.charAt(idx)
+for more exploring in any topic we visit on mdn (mozila developer network).

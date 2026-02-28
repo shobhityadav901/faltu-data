@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Assignment</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f4f6f8;
+        }
+
+        .container {
+            width: 400px;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        .boxes {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .box {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            font-weight: bold;
+            text-transform: capitalize;
+            border: 2px solid #ddd;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 12px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            background-color: #007bff;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1 id="greeting">Hello</h1>
+
+        <div class="boxes">
+            <div class="box" onclick="changeColor(this)">red</div>
+            <div class="box" onclick="changeColor(this)">blue</div>
+            <div class="box" onclick="changeColor(this)">green</div>
+            <div class="box" onclick="changeColor(this)">yellow</div>
+        </div>
+
+        <input type="text" id="nameInput" placeholder="Enter your name">
+
+        <button onclick="greetUser()">Greet Me</button>
+    </div>
+
+    <script>
+        function greetUser() {
+            const name = document.getElementById("nameInput").value;
+
+            if (name.trim() !== "") {
+                document.getElementById("greeting").innerText = "Hello, " + name;
+            }
+        }
+
+        function changeColor(element) {
+            const color = element.innerText;
+            element.style.backgroundColor = color;
+            element.style.color = "white";
+        }
+    </script>
+
+</body>
+</html>

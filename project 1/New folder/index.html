@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced Photo Enhancer</title>
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: #fff;
+    text-align: center;
+    padding: 15px;
+  }
+
+  h1 {
+    margin-bottom: 10px;
+  }
+
+  input[type="file"] {
+    margin: 10px 0;
+  }
+
+  img {
+    max-width: 100%;
+    max-height: 300px;
+    border-radius: 12px;
+    margin: 15px 0;
+  }
+
+  .controls {
+    max-width: 420px;
+    margin: auto;
+    background: #1e293b;
+    padding: 15px;
+    border-radius: 15px;
+  }
+
+  .control {
+    margin: 12px 0;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 14px;
+  }
+
+  input[type="range"] {
+    width: 100%;
+  }
+
+  .buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 15px;
+  }
+
+  button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 10px;
+    background: #38bdf8;
+    color: #000;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  button:hover {
+    opacity: 0.85;
+  }
+
+  canvas {
+    display: none;
+  }
+
+  @media (max-width: 600px) {
+    h1 { font-size: 22px; }
+  }
+</style>
+</head>
+
+<body>
+
+<h1>📸 AI Photo Enhancer</h1>
+
+<input type="file" accept="image/*" id="upload">
+
+<img id="image" alt="Preview">
+
+<div class="controls">
+
+  <div class="control">
+    <label>Brightness</label>
+    <input type="range" min="50" max="150" value="100" id="brightness">
+  </div>
+
+  <div class="control">
+    <label>Contrast</label>
+    <input type="range" min="50" max="150" value="100" id="contrast">
+  </div>
+
+  <div class="control">
+    <label>Saturation</label>
+    <input type="range" min="50" max="150" value="100" id="saturate">
+  </div>
+
+  <div class="control">
+    <label>Sharpness</label>
+    <input type="range" min="0" max="2" step="0.1" value="0" id="sharp">
+  </div>
+
+  <div class="buttons">
+    <button onclick="autoEnhance()">🤖 AI Enhance</button>
+    <button onclick="resetImage()">🔄 Reset</button>
+    <button onclick="downloadImage()">⬇ Download</button>
+  </div>
+
+</div>
+
+<canvas id="canvas"></canvas>
+
+<script>
+  const upload = document.getElementById("upload");
+  const image = document.getElementById("image");
+  const canvas = document.getElementById("canvas");
+  const ctx = canvas.getContext("2d");
+
+  const brightness = document.getElementById("brightness");
+  const contrast = document.getElementById("contrast");
+  const saturate = document.getElementById("saturate");
+  const sharp = document.getElementById("sharp");
+
+  upload.addEventListener("change", () => {
+    if (!upload.files[0]) return;
+    image.src = URL.createObjectURL(upload.files[0]);
+  });
+
+  function applyFilters() {
+    image.style.filter =
+      `brightness(${brightness.value}%)
+       contrast(${contrast.value}%)
+       saturate(${saturate.value}%)`;
+  }
+
+  document.querySelectorAll("input[type=range]")
+    .forEach(slider => slider.addEventListener("input", applyFilters));
+
+  // 🤖 AI AUTO ENHANCE (Smart Preset)
+  function autoEnhance() {
+    brightness.value = 110;
+    contrast.value = 115;
+    saturate.value = 120;
+    sharp.value = 1;
+    applyFilters();
+  }
+
+  // 🔄 RESET
+  function resetImage() {
+    brightness.value = 100;
+    contrast.value = 100;
+    saturate.value = 100;
+    sharp.value = 0;
+    image.style.filter = "none";
+  }
+
+  // ⬇ DOWNLOAD ENHANCED IMAGE
+  function downloadImage() {
+    canvas.width = image.naturalWidth;
+    canvas.height = image.naturalHeight;
+
+    ctx.filter =
+      `brightness(${brightness.value}%)
+       contrast(${contrast.value}%)
+       saturate(${saturate.value}%)`;
+
+    ctx.drawImage(image, 0, 0);
+
+    const link = document.createElement("a");
+    link.download = "enhanced-photo.png";
+    link.href = canvas.toDataURL();
+    link.click();
+  }
+</script>
+
+</body>
+</html>

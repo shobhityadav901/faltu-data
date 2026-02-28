@@ -1,0 +1,40 @@
+What is java script?
+
+   >> it is the programming language. we use it to give the instructions to the computer.
+
+   >> input(code)  → computer  →  output 
+
+>> opur first code int he javascript 
+  >  Console.log is used to log (print ) a massage to the Console.
+
+  >  console.log("Shobhit yadav");
+
+
+>> Variable in javascript  
+ >  Variable are containers for data.
+
+>> name = "shobhit yadav";
+ >age =24;
+ >x = null;
+ >y = undefined;
+ >isFollow = false
+ >console.log(isFollow);
+ >assignment operator(=)
+
+>> Variable Rules
+  > Variable names are case sensitive; "a" &"A" is defferent.
+  >  only letters, digit, underscore(_) and $ is allowed .(ont even space)
+  > Only a letters ,underscore(_),or $ should be 1st character.
+  > Reserved words cannot be variable names.
+  >.
+>> let, const & var
+ > VAR: Variable can be re-delared & update. A globle scope variable.
+ > LET: variable cannot be re-declared but  can be updated. A block scope variable.
+                 let age =34;
+                 age=45;
+                 age = 76;
+                 console.log(age);
+ > CONST: Variable cannot be re-delared or update.A block scope variable.
+    const age = 45;
+    age = 89;
+    console.log(age);

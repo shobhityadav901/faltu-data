@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to bottom, #ff69b4, #ffb6c1);
+            color: #fff;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        p {
+            font-size: 1.5em;
+            margin-bottom: 30px;
+        }
+        .buttons {
+            display: flex;
+            gap: 20px;
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            height: 100px; /* Give some space for movement */
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            position: absolute;
+        }
+        #yes {
+            background-color: #4CAF50;
+            color: white;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        #yes:hover {
+            background-color: #45a049;
+        }
+        #no {
+            background-color: #f44336;
+            color: white;
+            transition: none;
+        }
+        #no:hover {
+            background-color: #da190b;
+        }
+        #message {
+            display: none;
+            font-size: 2em;
+            margin-top: 30px;
+            animation: fadeIn 2s;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .heart {
+            position: absolute;
+            color: #ff1493;
+            font-size: 2em;
+            animation: float 6s linear infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); }
+            100% { transform: translateY(-100vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts" id="hearts"></div>
+    <h1>Will You Be My Valentine?</h1>
+    <p>I've been thinking about you every day, and I can't imagine spending Valentine's Day with anyone else. Will you be mine?</p>
+    <div class="buttons">
+        <button id="yes">Yes!</button>
+        <button id="no">No</button>
+    </div>
+    <div id="message">Yay! I love you! ❤️</div>
+
+    <script>
+        // Add floating hearts animation
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDelay = Math.random() * 6 + 's';
+            document.getElementById('hearts').appendChild(heart);
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+        setInterval(createHeart, 500);
+
+        // Button interactions
+        document.getElementById('yes').addEventListener('click', function() {
+            document.getElementById('message').style.display = 'block';
+            document.querySelector('.buttons').style.display = 'none';
+        });
+
+        // Make the "No" button move continuously while hovering
+        const noButton = document.getElementById('no');
+        const container = document.querySelector('.buttons');
+        let moveInterval;
+
+        function moveNoButton() {
+            const containerRect = container.getBoundingClientRect();
+            const buttonRect = noButton.getBoundingClientRect();
+            
+            // Calculate random position within the container
+            const maxX = containerRect.width - buttonRect.width;
+            const maxY = containerRect.height - buttonRect.height;
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+            
+            noButton.style.left = randomX + 'px';
+            noButton.style.top = randomY + 'px';
+        }
+
+        noButton.addEventListener('mouseenter', function() {
+            // Start moving every 300ms while hovering
+            moveInterval = setInterval(moveNoButton, 10);
+        });
+
+        noButton.addEventListener('mouseleave', function() {
+            // Stop moving when not hovering
+            clearInterval(moveInterval);
+        });
+
+        // Prevent clicking on "No"
+        noButton.addEventListener('click', function(event) {
+            event.preventDefault();
+            alert("Nice try! But you can't click No! 😘");
+        });
+    </script>
+    <script src="index.js"></script>
+</body>
+</html>
