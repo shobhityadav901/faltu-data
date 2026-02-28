@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shobhit - Modern One Page Website</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Poppins", sans-serif;
+            /* background: linear-gradient(135deg, #6a11cb, #2575fc); */
+            background: linear-gradient(135deg, #0d0601, #32041a);
+            color: #fff;
+        }
+
+        /* ---------------- NAVBAR ---------------- */
+        nav{
+            width:100%;
+            padding:15px 30px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            /* background:rgba(255, 255, 255, 0); */
+            background: rgb(102, 1, 184);
+            backdrop-filter:blur(10px);
+            position:sticky;
+            top:0;
+            z-index:100;
+        }
+
+        nav .logo{
+            font-size:26px;
+            font-weight:700;
+            color: aqua;
+        }
+
+        nav ul{
+            display:flex;
+            gap:25px;
+        }
+
+        nav ul li{
+            list-style:none;
+        }
+
+        nav ul li a{
+            color:white;
+            text-decoration:none;
+            font-size:16px;
+            transition:0.3s;
+        }
+
+        nav ul li a:hover{
+            color:#ffcc00;
+        }
+
+        /* ---------------- HERO ---------------- */
+        header{
+            text-align:center;
+            padding:60px 20px;
+            font-size:34px;
+            font-weight:800;
+            text-shadow:0 3px 10px rgba(0,0,0,0.4);
+            color: aqua;
+        }
+
+        /* ---------------- CONTAINER ---------------- */
+        .container{
+            display:flex;
+            justify-content:space-around;
+            align-items:flex-start;
+            padding:40px 20px;
+            flex-wrap:wrap;
+        }
+
+        /* ---------------- PHOTO BOX ---------------- */
+        .photo-box{
+            width:310px;
+            height:410px;
+            border-radius:18px;
+            overflow:hidden;
+            border:2px solid rgba(255,255,255,0.5);
+            background:rgba(255,255,255,0.2);
+            backdrop-filter:blur(15px);
+            box-shadow:0 0 25px rgba(255,255,255,0.4);
+            animation: zoomIn 1s ease;
+        }
+
+        .photo-box img{
+            width:100%; height:100%; object-fit:cover;
+        }
+
+        @keyframes zoomIn{
+            from{ transform:scale(0.6); opacity:0; }
+            to{ transform:scale(1); opacity:1; }
+        }
+
+        /* ---------------- FORMS ---------------- */
+        .forms{ width:340px; }
+
+        form{
+            background:rgba(97, 5, 5, 0.781);
+            backdrop-filter:blur(12px);
+            padding:25px;
+            border-radius:15px;
+            margin-bottom:35px;
+            box-shadow:0 0 15px rgba(0,0,0,0.2);
+            animation: fadeUp 1s ease forwards;
+        }
+
+        @keyframes fadeUp{
+            from{ opacity:0; transform:translateY(40px); }
+            to{ opacity:1; transform:translateY(0); }
+        }
+
+        form h2{
+            margin-bottom:15px;
+            color:rgb(44, 238, 102);
+        }
+
+        input{
+            width:100%; padding:12px;
+            border:none;
+            border-radius:8px;
+            margin:10px 0;
+            background:rgba(233, 231, 231, 0.85);
+        }
+
+        /* ---------------- GRADIENT GLOW BUTTON ---------------- */
+        button{
+            width:100%; padding:12px;
+            border:none;
+            font-size:17px;
+            font-weight:600;
+            border-radius:8px;
+            cursor:pointer;
+            background: linear-gradient(45deg, #ffcc00, #ff6a00);
+            color:#222;
+            box-shadow:0 0 12px #ffcc00;
+            transition:0.3s;
+        }
+
+        button:hover{
+            transform:translateY(-4px);
+            box-shadow:0 0 20px #ffae00;
+        }
+
+        /* ---------------- FOOTER ---------------- */
+        footer{
+            text-align:center;
+            padding:20px;
+            background:rgba(0,0,0,0.3);
+            margin-top:40px;
+            font-size:14px;
+        }
+
+        /* ---------------- RESPONSIVE ---------------- */
+        @media(max-width:780px){
+            .container{ flex-direction:column; align-items:center; }
+            .forms{ width:95%; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="logo">Shobhit</div>
+        <ul>
+            <li><a href="#photo">Photo</a></li>
+            <li><a href="#login">Login</a></li>
+            <li><a href="#register">Register</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header>Welcome to Shobhit's Website</header>
+
+
+    <div class="container">
+
+        <!-- PHOTO SECTION -->
+        <div class="photo-box" id="photo">
+            <img src="./s.jpg.jpg" alt="Shobhit Photo">
+        </div>
+
+        <div class="forms">
+
+            <!-- LOGIN FORM -->
+            <form id="login">
+                <h2>Login</h2>
+                <input type="text" placeholder="Username" required>
+                <input type="password" placeholder="Password" required>
+                <button type="submit">Login</button>
+            </form>
+
+            <!-- REGISTRATION FORM -->
+            <form id="register">
+                <h2>Registration</h2>
+                <input type="text" placeholder="Full Name" required>
+                <input type="email" placeholder="Email" required>
+                <input type="password" placeholder="Create Password" required>
+                <button type="submit">Register</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>© 2025 Shobhit | All Rights Reserved</footer>
+
+<script>
+// Simple LocalStorage-based Auth System
+
+// Registration
+const regForm = document.querySelector('#register');
+regForm.addEventListener('submit', function(e){
+    e.preventDefault();
+
+    const name = regForm.querySelector('input[placeholder="Full Name"]').value;
+    const email = regForm.querySelector('input[placeholder="Email"]').value;
+    const password = regForm.querySelector('input[placeholder="Create Password"]').value;
+
+    const user = { name, email, password };
+
+    localStorage.setItem('userData', JSON.stringify(user));
+    alert('Registration Successful! Now you can login.');
+    regForm.reset();
+});
+
+// Login
+const loginForm = document.querySelector('#login');
+loginForm.addEventListener('submit', function(e){
+    e.preventDefault();
+
+    const username = loginForm.querySelector('input[placeholder="Username"]').value;
+    const password = loginForm.querySelector('input[placeholder="Password"]').value;
+
+    const storedUser = JSON.parse(localStorage.getItem('userData'));
+
+    if(!storedUser){
+        alert('No user found! Please register first.');
+        return;
+    }
+
+    if((username === storedUser.email || username === storedUser.name) && password === storedUser.password){
+        alert('Login Successful! Welcome ' + storedUser.name);
+        // Redirect to another page
+        window.location.href = "index.html";
+    } else {
+        alert('Incorrect Username or Password');
+    }
+
+    loginForm.reset();
+});
+</script>
+
+</body>
+</html>

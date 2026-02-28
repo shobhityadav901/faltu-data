@@ -1,0 +1,6 @@
+flask
+pandas
+numpy
+scikit-learn
+pdfminer.six
+docx2txt
